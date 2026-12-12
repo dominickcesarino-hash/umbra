@@ -5427,21 +5427,23 @@ kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid var(--lin
 #vxAnn .x:hover{color:var(--ink);background:rgba(127,127,127,.15)}
 :host([data-off-games]) [data-u="umbra://games"],:host([data-off-movies]) [data-u="umbra://movies"],:host([data-off-chat]) [data-u="umbra://chat"],:host([data-off-music]) [data-u="umbra://music"],:host([data-off-connect]) [data-u="umbra://connect"]{display:none!important}
 /*vx-social-1*/
-#homeWid,#homeReq{position:absolute;right:14px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface)}
-#homeWid{top:calc(max(14px,env(safe-area-inset-top,0px)) + 100px)}
-#homeReq{top:calc(max(14px,env(safe-area-inset-top,0px)) + 150px)}
-#homeAdmin{top:calc(max(14px,env(safe-area-inset-top,0px)) + 200px)}
+#homeShare,#homeWid,#homeReq{position:absolute;right:14px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface)}
+#homeShare{top:calc(max(14px,env(safe-area-inset-top,0px)) + 100px)}
+#homeWid{top:calc(max(14px,env(safe-area-inset-top,0px)) + 150px)}
+#homeReq{top:calc(max(14px,env(safe-area-inset-top,0px)) + 200px)}
+#homeAdmin{top:calc(max(14px,env(safe-area-inset-top,0px)) + 250px)}
+#homeShare[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
 #homeWid[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
-#homeWidPop{position:absolute;top:calc(max(14px,env(safe-area-inset-top,0px)) + 50px);right:62px;z-index:6;width:min(330px,calc(100vw - 84px));max-height:calc(100vh - 80px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;text-align:left}
-#homeWidPop[hidden]{display:none}
-#homeWidPop h3{margin:0 0 8px;font:700 12px var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-#homeWidPop .row{display:flex;gap:6px}
-#homeWidPop input,#homeWidPop textarea{min-width:0;flex:1;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:14px var(--ui)}
+#homeWidPop,#homeSharePop{position:absolute;top:calc(max(14px,env(safe-area-inset-top,0px)) + 50px);right:62px;z-index:6;width:min(330px,calc(100vw - 84px));max-height:calc(100vh - 80px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;text-align:left}
+#homeWidPop[hidden],#homeSharePop[hidden]{display:none}
+#homeWidPop h3,#homeSharePop h3{margin:0 0 8px;font:700 12px var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#homeWidPop .row,#homeSharePop .row{display:flex;gap:6px}
+#homeWidPop input,#homeWidPop textarea,#homeSharePop input,#homeSharePop textarea{min-width:0;flex:1;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:14px var(--ui)}
 #homeWidPop input[type=date]{flex:none;width:136px;padding:0 6px}
 #homeWidPop textarea{display:block;width:100%;height:110px;padding:8px 10px;resize:vertical;line-height:1.4}
-#homeWidPop input:focus,#homeWidPop textarea:focus{outline:2px solid var(--accent);outline-offset:0}
-#homeWidPop button{flex:none;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:600 13px var(--ui);cursor:pointer}
-#homeWidPop button[type=submit]{background:var(--accent);border-color:var(--accent);color:#fff}
+#homeWidPop input:focus,#homeWidPop textarea:focus,#homeSharePop input:focus,#homeSharePop textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+#homeWidPop button,#homeSharePop button{flex:none;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:600 13px var(--ui);cursor:pointer}
+#homeWidPop button[type=submit],#homeSharePop button[type=submit]{background:var(--accent);border-color:var(--accent);color:#fff}
 #homeWidPop button.link{height:auto;margin-top:6px;padding:2px 0;border:0;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline}
 #homeWidPop ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
 #homeWidPop li{display:flex;align-items:center;gap:6px;padding:3px 2px;border-radius:6px;font-size:14px}
@@ -5451,9 +5453,9 @@ kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid var(--lin
 #homeWidPop li.none{color:var(--muted);font-size:13px}
 #homeWidPop li .x{width:28px;height:28px;padding:0;border:0;background:none;color:var(--muted);font-size:18px}
 #homeWidPop li .x:hover{color:var(--ink)}
-#homeWidPop .cd{margin:0 0 8px;font:700 15px var(--ui)}
+#homeWidPop .cd,#homeSharePop .cd{margin:0 0 8px;font:700 15px var(--ui)}
 #homeWidPop .cd:empty{display:none}
-#homeWidPop .hint{margin:6px 0 0;color:var(--muted);font-size:12px}
+#homeWidPop .hint,#homeSharePop .hint{margin:6px 0 0;color:var(--muted);font-size:12px}
 #wxCd{margin-top:4px;font:600 13px var(--ui);color:var(--muted)}
 #wxCd:empty{display:none}
 .chip i.fav{background:transparent}
@@ -34087,7 +34089,7 @@ Pong = {
     const g = gCatalog.find(x => x.id === id); if (!g) return;
     await closeGame();
     const seq = ++gOpenSeq; gLastId = id;
-    gEl('gpName').textContent = g.name; gEl('gpCredit').textContent = g.credit || ''; if (window.vxActSet) window.vxActSet('game', g.name);
+    gEl('gpName').textContent = g.name; gEl('gpCredit').textContent = g.credit || ''; if (window.vxActSet) window.vxActSet('game', g.name); if (window.vxGamePlay) window.vxGamePlay(g.name);
     gList.hidden = true; gPlayer.hidden = false; gameMsg('Loading ' + g.name + '…');
     writeIds(GRECENT_KEY, [id, ...readIds(GRECENT_KEY).filter(x => x !== id)].slice(0, RECENT_MAX));
     try {
@@ -37270,6 +37272,7 @@ Pong = {
       + '<div class="easy"><div>' + ok + 'No email needed</div><div>' + ok + 'No verification codes</div><div>' + ok + 'Just a username and password, then enjoy</div></div>'
       + '<label for="vxGateU">Username</label><input id="vxGateU" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="3–20 letters, numbers or _">'
       + '<label for="vxGateP">Password</label><input id="vxGateP" type="password" maxlength="72" placeholder="At least 6 characters">'
+      + '<div class="inv"><label for="vxGateI">Who invited you? <span style="opacity:.65;font-weight:400">(optional)</span></label><input id="vxGateI" autocapitalize="off" spellcheck="false" maxlength="21" placeholder="Their username"></div>'
       + '<p class="err" role="alert" hidden></p><button type="submit" class="go"></button>'
       + '<p class="swap"><span></span> <button type="button"></button></p></form>';
     D.body.appendChild(g);
@@ -37279,7 +37282,7 @@ Pong = {
       signup = s;
       g.querySelector('h2').textContent = s ? 'Create your Umbra account' : 'Welcome back';
       g.querySelector('.sub').textContent = s ? 'It takes about ten seconds.' : 'Sign in with your username and password.';
-      g.querySelector('.easy').hidden = !s;
+      g.querySelector('.easy').hidden = !s; g.querySelector('.inv').hidden = !s;
       go.textContent = s ? 'Create account' : 'Sign in';
       g.querySelector('.swap span').textContent = s ? 'Already have an account?' : 'New here?';
       g.querySelector('.swap button').textContent = s ? 'Sign in' : 'Create an account';
@@ -37315,6 +37318,8 @@ Pong = {
           return fail('Couldn\'t ' + (signup ? 'create the account' : 'sign in') + ': ' + m);
         }
         if (!data || !data.session) return fail('Account made, but the server asked for email confirmation. Tell the Umbra team.');
+        const invBy = signup ? g.querySelector('#vxGateI').value.trim().toLowerCase().replace(/^@/, '') : '';   /*vx-share-1*/
+        if (invBy && /^[a-z0-9_]{3,20}$/.test(invBy) && invBy !== name) sb.rpc('vx_set_inviter', { p_username: invBy }).catch(() => {});
         g.remove();
         try { vxPing(); vxAdminCheck(); vxDmSoon(); } catch (_) {}
       } catch (_) { fail('Can\'t reach the Umbra server. Check your connection and try again.'); }
@@ -37390,7 +37395,7 @@ Pong = {
     x.onclick = close; ov.addEventListener('click', e => { if (e.target === ov) close(); });
     D.body.appendChild(ov);
 
-    const TABS = [['overview', 'Overview'], ['accounts', 'Accounts'], ['reports', 'Reports'], ['requests', 'Requests'], ['log', 'Mod log'], ['channels', 'Channels'], ['ads', 'Ads'], ['controls', 'Controls'], ['releases', 'Releases']];
+    const TABS = [['overview', 'Overview'], ['stats', 'Stats'], ['accounts', 'Accounts'], ['reports', 'Reports'], ['requests', 'Requests'], ['log', 'Mod log'], ['channels', 'Channels'], ['ads', 'Ads'], ['controls', 'Controls'], ['releases', 'Releases']];
     let tab = 'overview';
     const tabBtns = {};
     TABS.forEach(([k, label]) => { const b = el('button', '', label); b.type = 'button'; b.onclick = () => show(k); tabBtns[k] = b; nav.appendChild(b); });
@@ -37443,6 +37448,51 @@ Pong = {
         const latest = window.vxVersion;
         g.append(hbars(d.versions || [], 'Versions in use (people active in 30 days)', r2 => r2.version + (r2.version === latest ? ' (this)' : ''), 'No versions reported yet.'));
         body.appendChild(g);
+        call('vx_admin_invites').then(iv => { if (tab !== 'overview' || iv.error) return; const g2 = el('div', 'grid2'); g2.style.marginTop = '14px'; g2.append(hbars(iv.data || [], 'Top inviters (people they brought in)', r2 => r2.name + (r2.username && r2.username !== r2.name ? ' (@' + r2.username + ')' : ''), 'Nobody has named an inviter yet.')); body.appendChild(g2); });   /*vx-share-1*/
+      },
+      async stats() {   /*vx-stats-2*/
+        loading();
+        const r = await call('vx_admin_stats2'); if (tab !== 'stats') return; if (r.error) return failed(r.error);
+        const d = r.data || {}, t = d.totals || {}, m = d.minutes || {}, rt = d.retention || {};
+        body.textContent = '';
+        const fmt = n => (+n || 0).toLocaleString();
+        const statRow = items => { const s = el('div', 'stats'); items.forEach(([n, l]) => { const c = el('div', 'stat'); c.append(el('b', '', String(n)), el('span', '', l)); s.appendChild(c); }); return s; };
+        body.appendChild(el('h3', '', 'PEOPLE'));
+        body.appendChild(statRow([[fmt(d.wau), 'Active this week'], [fmt(d.mau), 'Active this month'], [(+m.today_avg || 0) + ' min', 'Avg time in Umbra today'], [fmt(m.today_total) + ' min', 'Total time today'], [fmt(t.banned), 'Banned']]));
+        body.appendChild(el('h3', '', 'CHAT'));
+        body.appendChild(statRow([[fmt(d.msgs_today), 'Messages today'], [fmt((+t.messages || 0) + (+t.dms || 0) + (+t.group_msgs || 0)), 'Messages all time'], [fmt(t.dms), 'DMs all time'], [fmt(t.friendships), 'Friendships'], [fmt(t.groups), 'Group chats']]));
+        const g = el('div', 'grid2');
+        g.style.marginTop = '14px';
+        g.append(bars(d.msgs_daily || [], 'Messages per day (channels, DMs and groups)'), bars(m.daily || [], 'Average minutes in Umbra per person, per day'));
+        body.appendChild(g);
+        // busiest hours (Eastern time, last 14 days)
+        const hrs = d.hours || [], hmax = Math.max(1, ...hrs.map(h => +h.n || 0));
+        const hc = el('div', 'card'); hc.style.marginTop = '14px'; hc.appendChild(el('h4', '', 'Busiest times of day (messages, last 2 weeks, Eastern time)'));
+        const ns = 'http://www.w3.org/2000/svg', svg = D.createElementNS(ns, 'svg'), W = 720, H = 110, bw = W / 24;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('width', '100%'); svg.setAttribute('height', '110'); svg.setAttribute('role', 'img');
+        const hl = h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
+        const peak = hrs.reduce((a, b) => (+b.n > +a.n ? b : a), { h: 0, n: 0 });
+        svg.setAttribute('aria-label', 'Messages by hour of day. Busiest: ' + hl(peak.h));
+        hrs.forEach(h => { const v = +h.n || 0, bh = Math.max(v ? 3 : 1, (v / hmax) * (H - 6)); const rc = D.createElementNS(ns, 'rect'); rc.setAttribute('x', h.h * bw + 2); rc.setAttribute('y', H - bh); rc.setAttribute('width', bw - 4); rc.setAttribute('height', bh); rc.setAttribute('rx', 2); rc.setAttribute('fill', v ? 'var(--accent,#3B4BFF)' : 'rgba(127,127,127,.25)'); const tt = D.createElementNS(ns, 'title'); tt.textContent = hl(h.h) + ': ' + v + ' messages'; rc.appendChild(tt); svg.appendChild(rc); });
+        hc.appendChild(svg);
+        const ax = el('div', 'ax'); ax.append(el('span', '', '12 AM'), el('span', '', '6 AM'), el('span', '', '12 PM'), el('span', '', '6 PM'), el('span', '', '11 PM')); hc.appendChild(ax);
+        if (+peak.n) { const pk = el('p', 'muted', 'Busiest hour: ' + hl(peak.h) + ' to ' + hl((peak.h + 1) % 24) + '.'); pk.style.cssText = 'margin:8px 0 0;font-size:13px'; hc.appendChild(pk); }
+        body.appendChild(hc);
+        const g2 = el('div', 'grid2'); g2.style.marginTop = '14px';
+        g2.append(hbars(d.top_chatters || [], 'Most active chatters (last 7 days)', x => x.name + (x.username && x.username !== x.name ? ' (@' + x.username + ')' : ''), 'No messages this week.'),
+          hbars(d.top_channels || [], 'Busiest channels (last 7 days)', x => '#' + x.name, 'No channel messages this week.'),
+          hbars(d.top_games || [], 'Most played games (last 7 days)', x => x.game, 'No games tracked yet. This fills in as people play on 1.7.0 or newer.'));
+        // retention
+        const rc2 = el('div', 'card'); rc2.appendChild(el('h4', '', 'Do new people stick around?'));
+        if (!+rt.cohort) { const nd = el('p', 'muted', 'Not enough data yet. This shows once accounts are at least 8 days old.'); nd.style.cssText = 'margin:4px 0 0;font-size:13px'; rc2.appendChild(nd); }
+        else {
+          const pc = n => Math.round((+n || 0) * 100 / +rt.cohort) + '%';
+          rc2.appendChild(statRow([[pc(rt.d1), 'Came back the next day'], [pc(rt.d7), 'Still using it a week later']]));
+          { const od = el('p', 'muted', 'Out of ' + rt.cohort + ' people who joined 8 to 37 days ago.'); od.style.cssText = 'margin:8px 0 0;font-size:13px'; rc2.appendChild(od); }
+        }
+        g2.appendChild(rc2);
+        body.appendChild(g2);
+        { const ft = el('p', 'muted', 'Time in Umbra and most played games only count people on 1.7.0 or newer.'); ft.style.cssText = 'margin:14px 0 0;font-size:13px'; body.appendChild(ft); }
       },
       async accounts() {
         loading();
@@ -37670,14 +37720,33 @@ Pong = {
         const ta = el('textarea'); ta.maxLength = 300; ta.placeholder = 'Example: Maintenance tonight at 9 PM. Chat may be down for 10 minutes.'; ta.setAttribute('aria-label', 'Announcement text'); ta.value = live ? an.text : '';
         const lv = el('select'); lv.setAttribute('aria-label', 'Style'); [['info', 'Info (blue)'], ['warning', 'Warning (amber)'], ['urgent', 'Urgent (red)']].forEach(([v, l]) => { const o = el('option', '', l); o.value = v; if ((an.level || 'info') === v) o.selected = true; lv.appendChild(o); });
         const du = el('select'); du.setAttribute('aria-label', 'How long'); [['0', 'Until I remove it'], ['1', '1 hour'], ['24', '1 day'], ['168', '1 week']].forEach(([v, l]) => { const o = el('option', '', l); o.value = v; du.appendChild(o); });
-        const r1 = el('div', 'row'); r1.style.marginTop = '8px';
-        r1.append(lv, du, btn('Post announcement', 'p', () => { const text = ta.value.trim(); if (!text) return; const hrs = +du.value; save('announcement', { id: String(Date.now()), text, level: lv.value, until: hrs ? new Date(Date.now() + hrs * 3600e3).toISOString() : null }, 'Announcement posted. Everyone sees it within a minute.').then(okk => okk && VIEWS.controls()); }),
+        const opt = el('div', 'row'); opt.style.cssText = 'margin-top:8px;gap:18px;flex-wrap:wrap';   /*vx-ann-2*/
+        const ck = (label, on) => { const l = el('label', 'row'); l.style.gap = '6px'; const c = el('input'); c.type = 'checkbox'; c.checked = !!on; c.style.width = '18px'; l.append(c, el('span', '', label)); opt.appendChild(l); return c; };
+        const pop = ck('Also show it as a pop-up people have to close', an.popup);
+        const toChat = ck('Also post it in #general', false);
+        const postChat = async text => {
+          try {
+            const { data: ss } = await sb.auth.getSession(); const me = ss && ss.session && ss.session.user.id; if (!me) return 'not signed in';
+            const ch = await sb.from('channels').select('id').eq('name', 'general').maybeSingle();
+            if (ch.error || !ch.data) return 'couldn\'t find #general';
+            const ins = await sb.from('messages').insert({ channel_id: ch.data.id, sender: me, body: '\ud83d\udce2 Announcement: ' + text });
+            return ins.error ? errText(ins.error) : '';
+          } catch (e) { return errText(e); }
+        };
+        const r1 = el('div', 'row'); r1.style.marginTop = '10px';
+        r1.append(lv, du, btn('Post announcement', 'p', async () => {
+          const text = ta.value.trim(); if (!text) return; const hrs = +du.value;
+          const okk = await save('announcement', { id: String(Date.now()), text, level: lv.value, popup: pop.checked, until: hrs ? new Date(Date.now() + hrs * 3600e3).toISOString() : null }, 'Announcement posted. Everyone sees it within a minute.');
+          if (!okk) return;
+          if (toChat.checked) { const bad = await postChat(text); note.className = 'note' + (bad ? ' bad' : ''); note.textContent = bad ? 'Announcement posted, but it couldn\'t go in #general: ' + bad : 'Announcement posted, and sent in #general.'; }
+          setTimeout(() => { if (tab === 'controls') VIEWS.controls(); }, 2500);
+        }),
           btn('Remove', '', () => save('announcement', { id: String(Date.now()), text: '', level: 'info', until: null }, 'Announcement removed.').then(okk => okk && VIEWS.controls())));
-        c1.append(ta, r1); body.append(c1, note);
+        c1.append(ta, opt, r1); body.append(c1, note);
         // feature switches
-        const fe = Object.assign({ games: true, movies: true, chat: true, music: true, connect: true }, cfg.features || {});
+        const fe = Object.assign({ games: true, movies: true, chat: true, music: true, connect: true }, cfg.features || {}); fe.movies = false;   // removed; stays off for older copies too
         const c2 = el('div', 'card'); c2.style.marginTop = '14px'; c2.appendChild(el('h4', '', 'Features (turn one off for everyone, for example while it\'s broken)'));
-        Object.keys(fe).filter(k => NAMES[k]).forEach(k => {
+        Object.keys(fe).filter(k => NAMES[k] && k !== 'movies').forEach(k => {
           const row = el('label', 'sw'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = fe[k] !== false;
           const t = el('span', '', NAMES[k]); const st = el('span', cb.checked ? 'muted' : 'bad', cb.checked ? 'On' : 'Off');
           cb.onchange = async () => { fe[k] = cb.checked; st.textContent = cb.checked ? 'On' : 'Off'; st.className = cb.checked ? 'muted' : 'bad'; const okk = await save('features', fe, NAMES[k] + ' is ' + (cb.checked ? 'on' : 'off') + ' for everyone within a minute.'); if (!okk) { cb.checked = !cb.checked; fe[k] = cb.checked; } };
@@ -38757,10 +38826,6 @@ Pong = {
     gc.tabIndex = 0; gc.setAttribute('role', 'link'); gc.title = 'Games';
     gc.innerHTML = '<i>' + SVG(ICON.pad, 14, 2) + '</i><span>Games</span>';
     chips.appendChild(gc);
-    const mc = D.createElement('div'); mc.className = 'chip chip-games'; mc.dataset.u = 'umbra://movies';
-    mc.tabIndex = 0; mc.setAttribute('role', 'link'); mc.title = 'Movies & TV';
-    mc.innerHTML = '<i>' + SVG(ICON.film, 14, 2) + '</i><span>Movies &amp; TV</span>';
-    chips.appendChild(mc);
     const cc = D.createElement('div'); cc.className = 'chip chip-games'; cc.dataset.u = 'umbra://chat';
     cc.tabIndex = 0; cc.setAttribute('role', 'link'); cc.title = 'Chat';
     cc.innerHTML = '<i>' + SVG(ICON.chat, 14, 2) + '</i><span>Chat</span>';
@@ -39822,7 +39887,7 @@ Pong = {
 
   /* ---------- Update button: download the newest Umbra ---------- */
   // This file's version. Files from before 1.4.3 have no number and count as 1.4.2.
-  const VERTX_VERSION = '1.6.9';   // bumped automatically when the founder publishes from the Admin panel
+  const VERTX_VERSION = '1.7.0';   // bumped automatically when the founder publishes from the Admin panel
   window.vxVersion = VERTX_VERSION;
   // Where new versions are published: GitHub Releases of this repo. To publish: upload the new file as
   // vertx.html, then create a release whose tag is the version (e.g. v1.4.6). The newest release wins;
@@ -40035,7 +40100,7 @@ Pong = {
   const CFG_FEAT = { 'umbra://games': 'games', 'umbra://movies': 'movies', 'umbra://chat': 'chat', 'umbra://music': 'music', 'umbra://connect': 'connect' };
   const CFG_NAME = { games: 'Games', movies: 'Movies & TV', chat: 'Chat', music: 'Music', connect: 'Connect' };
   window.vxFeatures = window.vxFeatures || {};
-  window.vxOff = u => { const f = CFG_FEAT[String(u || '').trim()]; return !!f && window.vxFeatures[f] === false; };
+  window.vxOff = u => { const f = CFG_FEAT[String(u || '').trim()]; return f === 'movies' || (!!f && window.vxFeatures[f] === false); };   // Movies & TV was removed in 1.7.0
   const cfgToast = text => {
     let t = D.getElementById('vxCfgToast');
     if (!t) {
@@ -40045,7 +40110,7 @@ Pong = {
     }
     t.textContent = text; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 3500);
   };
-  window.vxOffNote = u => { const f = CFG_FEAT[String(u || '').trim()]; cfgToast((CFG_NAME[f] || 'That') + ' is turned off right now. Check back later.'); };
+  window.vxOffNote = u => { const f = CFG_FEAT[String(u || '').trim()]; cfgToast(f === 'movies' ? 'Movies & TV has been removed from Umbra.' : (CFG_NAME[f] || 'That') + ' is turned off right now. Check back later.'); };
   const annEl = home.getElementById('vxAnn');
   const ANN_KEY = 'vertx.annDismissed';
   const annShow = a => {
@@ -40053,10 +40118,25 @@ Pong = {
     const live = a && typeof a.text === 'string' && a.text.trim() && (!a.until || new Date(a.until).getTime() > Date.now());
     window.vxNotifAnn = live ? { id: String(a.id || ''), text: a.text.trim().slice(0, 300), level: a.level } : null;
     dispatchEvent(new Event('vx-notif'));
+    if (live && a.popup) annPopup(a);   /*vx-ann-2*/
     if (!live || gone === String(a.id || '')) { annEl.hidden = true; return; }
     annEl.dataset.level = ['info', 'warning', 'urgent'].includes(a.level) ? a.level : 'info';
     annEl.querySelector('.t').textContent = a.text.trim().slice(0, 300);
     annEl.hidden = false;
+  };
+  const annPopup = a => {
+    const id = String(a.id || ''); let seen = ''; try { seen = LS.get('vertx.annPopSeen') || ''; } catch (_) {}
+    if (!id || seen === id || D.getElementById('vxAnnPop')) return;
+    const col = { info: '#3B4BFF', warning: '#D97706', urgent: '#DC2626' }[a.level] || '#3B4BFF';
+    const o = D.createElement('div'); o.id = 'vxAnnPop'; o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'vxAnnPopH');
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483200;display:grid;place-items:center;padding:20px;background:rgba(4,5,10,.6);font-family:var(--ui,system-ui,sans-serif)';
+    const box = D.createElement('div'); box.style.cssText = 'width:min(440px,100%);padding:24px;border-radius:18px;background:#11131C;color:#E8EAF2;border:1px solid #2A3045;border-top:4px solid ' + col + ';box-shadow:0 24px 60px rgba(0,0,0,.5)';
+    const h = D.createElement('h2'); h.id = 'vxAnnPopH'; h.style.cssText = 'margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:' + col; h.textContent = a.level === 'urgent' ? 'Important announcement' : 'Announcement';
+    const p = D.createElement('p'); p.style.cssText = 'margin:0 0 20px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere'; p.textContent = a.text.trim().slice(0, 300);
+    const b = D.createElement('button'); b.type = 'button'; b.textContent = 'Got it'; b.style.cssText = 'height:42px;padding:0 22px;border:0;border-radius:21px;background:' + col + ';color:#fff;font:700 15px var(--ui,system-ui,sans-serif);cursor:pointer';
+    const close = () => { o.remove(); try { LS.set('vertx.annPopSeen', id); LS.set(ANN_KEY, id); } catch (_) {} annEl.hidden = true; };
+    b.onclick = close; o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    box.append(h, p, b); o.appendChild(box); D.body.appendChild(o); b.focus();
   };
   annEl.querySelector('.x').onclick = () => { annEl.hidden = true; try { LS.set(ANN_KEY, (window.vxNotifAnn && window.vxNotifAnn.id) || ''); } catch (_) {} };
   const cfgFeatures = f => {
@@ -41027,6 +41107,7 @@ Pong = {
   const actText = () => !actShare() ? null : vxAct.game ? 'Playing ' + vxAct.game : vxAct.music ? 'Listening to ' + vxAct.music : vxAct.page === 'umbra://movies' ? 'Watching Movies & TV' : null;
   const vxActSet = (k, v) => { vxAct[k] = v ? String(v).slice(0, 60) : null; try { onTrack(); } catch (_) {} };
   window.vxActSet = vxActSet; window.vxActText = actText;
+  window.vxGamePlay = name => { getSb().then(() => sb.rpc('vx_game_play', { p_game: String(name).slice(0, 60) })).catch(() => {}); };   /*vx-stats-2*/
   addEventListener('vx-page', e => { vxAct.page = String(e.detail || ''); try { onTrack(); } catch (_) {} });
   mAudio.addEventListener('play', () => vxActSet('music', (mpCur() || {}).title));
   ['pause', 'ended', 'emptied'].forEach(ev => mAudio.addEventListener(ev, () => vxActSet('music', null)));
@@ -41398,6 +41479,63 @@ Pong = {
     cPop.appendChild(f); cPop.hidden = false; frPlace(anchor); i.focus();
   };
   joinBtn.addEventListener('click', e => { e.stopPropagation(); if (!cMe) return; if (!cGrpReady) return cNote('Group chats aren\'t ready yet.'); joinPanel(joinBtn); });
+
+  /*vx-share-1*/ // 1.7.0: share Umbra with a personal invite link
+  const SHARE_SITE = 'https://dominickcesarino-hash.github.io/umbra/';
+  const shareBtn = vxH('button', 'ico'); shareBtn.type = 'button'; shareBtn.id = 'homeShare'; shareBtn.title = 'Share Umbra with friends';
+  shareBtn.setAttribute('aria-label', 'Share Umbra'); shareBtn.setAttribute('aria-haspopup', 'dialog'); shareBtn.setAttribute('aria-expanded', 'false');
+  shareBtn.innerHTML = SVG('<circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"></path>', 18);
+  const sharePop = vxH('div'); sharePop.id = 'homeSharePop'; sharePop.hidden = true; sharePop.setAttribute('role', 'dialog'); sharePop.setAttribute('aria-label', 'Share Umbra');
+  nt.insertBefore(shareBtn, widBtn); nt.insertBefore(sharePop, widBtn);
+  const shareMe = async () => {
+    try {
+      if (cMe && cMe.username) return cMe.username;
+      await getSb(); const { data } = await sb.auth.getSession(); const us = data && data.session && data.session.user;
+      if (!us) return '';
+      const md = us.user_metadata && us.user_metadata.username;
+      return md || String(us.email || '').split('@')[0] || '';
+    } catch (_) { return ''; }
+  };
+  const shareOpen = async on => {
+    sharePop.hidden = !on; shareBtn.setAttribute('aria-expanded', String(on)); if (!on) return;
+    if (!widPop.hidden) widOpen(false);
+    sharePop.textContent = '';
+    const me = await shareMe(); if (sharePop.hidden) return;
+    const link = SHARE_SITE + (me ? '?ref=' + encodeURIComponent(me) : '');
+    const msg = 'I use Umbra for games, music and chatting with friends. It\'s free and there\'s no email needed: ' + link;
+    sharePop.appendChild(vxH('h3', '', 'Share Umbra'));
+    sharePop.appendChild(vxH('p', 'hint', me ? 'This link is yours. When friends make an account, they can put @' + me + ' as who invited them.' : 'Send your friends this link to get Umbra.'));
+    const row = vxH('div', 'row'); const inp = vxH('input'); inp.readOnly = true; inp.value = link; inp.setAttribute('aria-label', 'Your invite link');
+    inp.addEventListener('focus', () => inp.select());
+    const say = vxH('p', 'hint'); say.setAttribute('role', 'status');
+    const copy = async (text, done) => { try { await navigator.clipboard.writeText(text); } catch (_) { inp.select(); try { D.execCommand('copy'); } catch (__) {} } say.textContent = done; };
+    const cb = vxH('button', '', 'Copy link'); cb.type = 'submit'; cb.onclick = () => copy(link, 'Link copied. Paste it anywhere.');
+    row.append(inp, cb); sharePop.appendChild(row);
+    const btns = vxH('div', 'row'); btns.style.flexWrap = 'wrap'; btns.style.marginTop = '8px';
+    const cm = vxH('button', '', 'Copy a message'); cm.type = 'button'; cm.onclick = () => copy(msg, 'Message copied, with your link in it.'); btns.appendChild(cm);
+    if (navigator.share) { const sh = vxH('button', '', 'Share…'); sh.type = 'button'; sh.onclick = () => { navigator.share({ title: 'Umbra', text: msg.replace(link, '').trim(), url: link }).catch(() => {}); }; btns.appendChild(sh); }
+    const dc = vxH('button', '', 'Download a copy'); dc.type = 'button'; dc.title = 'Save the Umbra file to give to someone directly';
+    dc.onclick = async () => {
+      dc.disabled = true; say.textContent = 'Getting the newest Umbra…';
+      let rel = null; try { rel = await updLatest(); } catch (_) {}
+      const html = rel ? await updFetch(rel) : null;
+      dc.disabled = false;
+      if (html) { updSave(html, vxVerOf(html)); say.textContent = 'Saved to your Downloads. Send that file to a friend.'; }
+      else if (rel) { updAsset(rel); say.textContent = 'Downloading…'; }
+      else say.textContent = 'Couldn\'t reach the update server. Share the link instead.';
+    };
+    btns.appendChild(dc); sharePop.append(btns, say);
+    if (me) {
+      const cnt = vxH('p', 'cd'); sharePop.appendChild(cnt);
+      sb.rpc('vx_my_invites').then(r => { if (!r.error && typeof r.data === 'number') cnt.textContent = r.data === 1 ? 'You\'ve invited 1 person.' : 'You\'ve invited ' + r.data + ' people.'; }).catch(() => {});
+    }
+    cb.focus();
+  };
+  shareBtn.addEventListener('click', e => { e.stopPropagation(); shareOpen(sharePop.hidden); });
+  sharePop.addEventListener('click', e => e.stopPropagation());
+  sharePop.addEventListener('keydown', e => { if (e.key === 'Escape') { shareOpen(false); shareBtn.focus(); } });
+  home.addEventListener('click', e => { if (!sharePop.hidden && !sharePop.contains(e.target) && e.target !== shareBtn) shareOpen(false); });
+  widBtn.addEventListener('click', () => { if (!sharePop.hidden) shareOpen(false); });
 })();
 
 </script>

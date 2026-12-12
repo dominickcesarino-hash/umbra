@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Umbra: download</title>
-<meta name="description" content="Download Umbra: games, movies, music, chat with friends and your own new tab, all in one file.">
+<meta name="description" content="Download Umbra: games, music, chat with friends and your own new tab, all in one file.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233B4BFF'/%3E%3Cpath d='M20 16v19a12 12 0 0024 0V16' fill='none' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root { --bg:#07080D; --surface:#10121B; --line:#232838; --ink:#E8EAF2; --muted:#9AA0B6; --accent:#3B4BFF; --accent2:#7C8BFF; }
@@ -26,6 +26,9 @@
   @media (prefers-reduced-motion:no-preference) { .eclipse { animation:glow 6s ease-in-out infinite; } }
   @keyframes glow { 50% { box-shadow:0 0 0 2px rgba(124,139,255,.7), 0 0 80px 14px rgba(59,75,255,.65), 0 0 200px 60px rgba(59,75,255,.3); } }
   h1 { margin:52px 0 0; font-size:clamp(56px,10vw,104px); line-height:1; letter-spacing:-.04em; font-weight:800; }
+  .invite { margin:96px auto -96px; width:fit-content; max-width:100%; padding:8px 16px; border-radius:999px; background:rgba(59,75,255,.16); border:1px solid rgba(124,139,255,.45); color:var(--ink); font-size:15px; }
+  .invite[hidden] { display:none; }
+  .invite b { color:var(--accent2); }
   .tag { margin:112px auto 30px; max-width:560px; color:var(--muted); font-size:clamp(17px,2.2vw,20px); }
 
   .cta { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
@@ -70,7 +73,7 @@
   details p { margin:8px 0 0; color:var(--muted); font-size:15px; }
   .linkbtn { padding:0; border:0; background:none; color:var(--accent2); font:inherit; text-decoration:underline; cursor:pointer; }
   footer { padding:34px 0 46px; color:var(--muted); font-size:13.5px; text-align:center; border-top:1px solid var(--line); margin-top:30px; }
-  @media (max-width:760px) { .steps, .grid { grid-template-columns:1fr; } .btn { width:100%; } .eclipse { width:240px; height:240px; } h1 { margin-top:46px; } .tag { margin-top:96px; } }
+  @media (max-width:760px) { .invite { margin:80px auto -80px; }  .steps, .grid { grid-template-columns:1fr; } .btn { width:100%; } .eclipse { width:240px; height:240px; } h1 { margin-top:46px; } .tag { margin-top:96px; } }
 </style>
 </head>
 <body>
@@ -90,7 +93,8 @@
     <div class="hero">
       <div class="eclipse" aria-hidden="true"></div>
       <h1>Umbra</h1>
-      <p class="tag">Games, movies, music, chat with friends and your own new tab page, all in one file.</p>
+      <p class="invite" id="invite" hidden></p>
+      <p class="tag">Games, music, chat with friends and your own new tab page, all in one file.</p>
       <div class="cta">
         <a class="btn primary" id="dl" href="Umbra.html" download="Umbra.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
@@ -120,7 +124,7 @@
       <h2 id="featH">What's inside</h2>
       <div class="grid">
         <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><h3>Games</h3><p>Hundreds of games, with favorites and saves that follow your account.</p></div>
-        <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></svg><h3>Movies &amp; TV</h3><p>Watch shows and movies right inside Umbra.</p></div>
+        <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg><h3>Always up to date</h3><p>Umbra tells you when there's a new version and updates in one click.</p></div>
         <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><h3>Music</h3><p>Search and play music while you browse.</p></div>
         <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg><h3>Chat &amp; friends</h3><p>Channels, DMs, group chats, voice notes, GIFs and a friends list.</p></div>
         <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><h3>Your new tab</h3><p>Shortcuts, clock, weather, to-do list, notes and a countdown.</p></div>
@@ -174,6 +178,12 @@
     }
   };
   const latestP = loadLatest();
+  // Personal invite links: ?ref=username
+  const ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/^@/, '');
+  if (/^[a-z0-9_]{3,20}$/.test(ref)) {
+    const iv = $('invite'); iv.append('\ud83d\udc4b ', Object.assign(document.createElement('b'), { textContent: '@' + ref }), ' invited you to Umbra'); iv.hidden = false;
+    const step = document.querySelector('.steps li:nth-child(3) p'); if (step) step.textContent = 'Just a username and password. Under \u201cWho invited you?\u201d type ' + ref + '. Then enjoy.';
+  }
 
   $('dl2').addEventListener('click', () => $('dl').click());
 

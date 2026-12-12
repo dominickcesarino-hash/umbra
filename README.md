@@ -1,6 +1,6 @@
 # Umbra
 
-Games, movies, music, chat with friends and your own new tab page, all in one file.
+Games, music, chat with friends and your own new tab page, all in one file.
 
 ## Download
 
